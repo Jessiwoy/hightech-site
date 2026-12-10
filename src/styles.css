@@ -33,7 +33,7 @@
 body { margin: 0; min-width: 320px; min-height: 100vh; }
 button, a { font: inherit; }
 a { color: inherit; }
-:focus-visible { outline: 2px solid var(--color-cyan); outline-offset: 4px; }
+:focus-visible { outline: 3px solid var(--color-cyan-soft); outline-offset: 4px; }
 ::selection { background: color-mix(in srgb, var(--color-cyan) 28%, transparent); }
 
 @media (prefers-reduced-motion: reduce) {

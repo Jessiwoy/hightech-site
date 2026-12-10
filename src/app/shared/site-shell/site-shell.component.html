@@ -24,15 +24,29 @@
 
 <footer class="site-footer">
   <div class="footer-inner">
-    <a class="footer-brand" [href]="isEnglish() ? '/en' : '/pt'" [attr.aria-label]="copy.footerHome">
-      <img src="/images/high-tech-logo.png" alt="HighTech" width="44" height="44" />
-      <span>HighTech</span>
-    </a>
-    <p>{{ copy.footerIntro }}</p>
-    <div class="footer-links" [attr.aria-label]="copy.footerNavigation">
-      <a href="#servicos">{{ copy.navServices }}</a><a href="#equipe">{{ copy.navAbout }}</a><a href="#faq">{{ copy.navFaq }}</a><a href="#contato">{{ copy.navContact }}</a>
+    <div class="footer-column footer-about">
+      <a class="footer-brand" [href]="isEnglish() ? '/en' : '/pt'" [attr.aria-label]="copy.footerHome">
+        <img src="/images/high-tech-logo.png" alt="HighTech" width="58" height="58" />
+      </a>
+      <p>{{ copy.footerIntro }}</p>
     </div>
-    <div class="footer-contact"><a href="mailto:highdevelopers@gmail.com">highdevelopers@gmail.com</a><a href="tel:+551100000000">+55 (11) 0000-0000</a></div>
-    <small>© {{ currentYear }} HighTech. {{ copy.footerRights }}</small>
+    <div class="footer-column">
+      <h2>{{ copy.footerNavigation }}</h2>
+      <a href="#servicos">{{ copy.navServices }}</a><a href="#equipe">{{ copy.navAbout }}</a><a href="#contato">{{ copy.navContact }}</a>
+    </div>
+    <div class="footer-column">
+      <h2>{{ copy.navServices }}</h2>
+      <a href="#servicos">{{ copy.serviceOne }}</a><a href="#servicos">{{ copy.footerModernization }}</a><a href="#servicos">{{ copy.serviceTwo }}</a><a href="#servicos">{{ copy.footerConsulting }}</a>
+    </div>
+    <div class="footer-column footer-contact">
+      <h2>{{ copy.navContact }}</h2>
+      <a href="mailto:highdevelopers@gmail.com">highdevelopers@gmail.com</a>
+      <a href="tel:+551100000000">+55 (11) 0000-0000</a>
+      <p>{{ copy.footerRemote }}</p>
+    </div>
+    <div class="footer-bottom">
+      <small>© {{ currentYear }} HighTech. {{ copy.footerRights }}</small>
+      <div class="footer-language"><a href="/pt" lang="pt-BR">{{ copy.footerPortuguese }}</a><span aria-hidden="true">/</span><a href="/en" lang="en">{{ copy.footerEnglish }}</a></div>
+    </div>
   </div>
 </footer>
