@@ -21,7 +21,7 @@
 .menu-icon.is-open::after { transform: rotate(-45deg); }
 .page-content { min-height: 50vh; }
 .site-footer { border-top: 1px solid var(--color-line); background: #0a1016; }
-.footer-inner { width: min(1460px, calc(100% - 48px)); margin-inline: auto; padding: 54px 0 28px; display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; align-items: start; gap: 36px; }
+.footer-inner { width: min(1160px, calc(100% - 48px)); margin-inline: auto; padding: 54px 0 28px; display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; align-items: start; gap: 36px; }
 .footer-column h2 { margin: 5px 0 16px; color: var(--color-muted); font: 12px/1.4 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; }
 .footer-column p, .footer-column > a { display: block; margin: 0 0 10px; color: var(--color-muted); text-decoration: none; font-size: 14px; line-height: 1.7; }
 .footer-column a:hover { color: var(--color-cyan-soft); }

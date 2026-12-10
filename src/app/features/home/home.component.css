@@ -1,12 +1,12 @@
 :host { display: block; overflow: clip; }
-.container { width: min(1460px, calc(100% - 48px)); margin-inline: auto; }
-.hero { position: relative; padding: 54px 0 40px; background: radial-gradient(ellipse at 85% 20%, rgb(22 217 255 / 11%), transparent 34%), var(--color-ink); }
-.hero::after { content: ''; position: absolute; top: 46px; left: max(24px, calc((100vw - 1460px) / 2)); width: 220px; height: 2px; background: linear-gradient(90deg, var(--color-cyan), var(--color-pink)); }
-.hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 48px; }
-.hero-copy { max-width: 740px; }
+.container { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+.hero { position: relative; padding: 64px 0 38px; background: radial-gradient(ellipse at 85% 20%, rgb(22 217 255 / 11%), transparent 34%), var(--color-ink); }
+.hero::after { content: ''; position: absolute; top: 16px; left: max(24px, calc((100vw - 1160px) / 2)); width: 180px; height: 2px; background: linear-gradient(90deg, var(--color-cyan), var(--color-pink)); }
+.hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 52px; }
+.hero-copy { max-width: 600px; }
 h1, h2, h3 { font-family: var(--font-display); }
-.hero h1 { margin: 0; max-width: 740px; font-size: clamp(44px, 5.3vw, 80px); line-height: 1.04; letter-spacing: -.055em; font-weight: 700; }
-.hero-lead { max-width: 720px; margin: 18px 0 0; color: var(--color-muted); font-size: clamp(18px, 1.2vw, 21px); line-height: 1.55; }
+.hero h1 { margin: 0; max-width: 620px; font-size: clamp(44px, 5.3vw, 68px); line-height: 1.04; letter-spacing: -.055em; font-weight: 700; }
+.hero-lead { max-width: 620px; margin: 18px 0 0; color: var(--color-muted); font-size: clamp(18px, 1.2vw, 21px); line-height: 1.55; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 24px; }
 .button { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 0 22px; border-radius: 999px; text-decoration: none; font-size: 16px; font-weight: 800; transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease, filter 180ms ease; }
 .button:hover { transform: translateY(-2px); filter: brightness(1.07); }
