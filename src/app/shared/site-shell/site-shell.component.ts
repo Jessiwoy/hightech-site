@@ -15,18 +15,22 @@ export class SiteShellComponent {
   protected readonly hasScrolled = signal(false);
   protected readonly currentYear = new Date().getFullYear();
   protected readonly isEnglish = signal(false);
-  protected readonly copy: ReturnType<typeof getSiteCopy>;
+  protected copy: ReturnType<typeof getSiteCopy> = getSiteCopy(false);
   private readonly document = inject(DOCUMENT);
 
   constructor(router: Router) {
-    const isEnglish = router.url.startsWith('/en');
+    this.updateLanguage(router.url);
+    this.updateScrollState();
+    router.events.subscribe((event) => {
+      if (event instanceof NavigationEnd) this.updateLanguage(event.urlAfterRedirects);
+    });
+  }
+
+  private updateLanguage(url: string): void {
+    const isEnglish = url.startsWith('/en');
+    this.isEnglish.set(isEnglish);
     this.copy = getSiteCopy(isEnglish);
     this.document.documentElement.lang = isEnglish ? 'en' : 'pt-BR';
-    this.updateScrollState();
-    this.isEnglish.set(isEnglish);
-    router.events.subscribe((event) => {
-      if (event instanceof NavigationEnd) this.isEnglish.set(event.urlAfterRedirects.startsWith('/en'));
-    });
   }
 
   @HostListener('window:scroll')
