@@ -15,8 +15,9 @@
       <a href="#contato" (click)="closeMenu()">{{ copy.navContact }}</a>
       <a href="#faq" (click)="closeMenu()">{{ copy.navFaq }}</a>
       <a class="language-link" [href]="isEnglish() ? '/pt' : '/en'" [attr.lang]="isEnglish() ? 'pt-BR' : 'en'">{{ isEnglish() ? 'PT' : 'EN' }}</a>
-      <a class="nav-cta" href="#contato" (click)="closeMenu()">{{ copy.navCta }} <span aria-hidden="true">↗</span></a>
+      <a class="nav-cta nav-cta-mobile" href="#contato" (click)="closeMenu()">{{ copy.navCta }} <span aria-hidden="true">↗</span></a>
     </nav>
+    <a class="nav-cta nav-cta-desktop" href="#contato">{{ copy.navCta }} <span aria-hidden="true">↗</span></a>
   </div>
 </header>
 
