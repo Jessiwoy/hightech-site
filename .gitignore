@@ -25,3 +25,6 @@ out-tsc/
 Thumbs.db
 desktop.ini
 
+
+# Temporary Angular scaffold
+.scaffold-temp/
