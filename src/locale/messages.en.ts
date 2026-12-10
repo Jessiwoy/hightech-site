@@ -28,8 +28,6 @@ export const englishTranslations: Record<string, string> = {
   'approach.two': 'Business perspective', 'approach.twoText': 'Technology in service of your goals and outcomes.',
   'approach.three': 'Quality execution', 'approach.threeText': 'Well-built, secure, and sustainable solutions.',
   'approach.four': 'Continuous evolution', 'approach.fourText': 'Close support and improvements aligned with your reality.',
-  'home.projects': 'Projects',
-  'home.projectsLead': 'Custom solutions for different contexts and challenges.',
   'home.team': 'A multidisciplinary team', 'home.teamLink': 'Meet our team',
   'home.faq': 'FAQ', 'home.faqLead': 'A few answers to help you take the first step.',
   'faq.one': 'Do I need to know exactly what I want before we talk?',

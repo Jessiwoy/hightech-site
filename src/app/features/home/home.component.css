@@ -67,7 +67,6 @@ h1, h2, h3 { font-family: var(--font-display); }
 .approach-grid article { border-top: 1px solid var(--color-line); padding-top: 20px; }
 .approach-grid h3 { margin: 24px 0 10px; font-size: 17px; font-weight: 600; }
 .approach-grid p { margin: 0; color: var(--color-muted); line-height: 1.7; font-size: 14px; }
-.projects-section { min-height: 300px; }
 .team-section { background: #111923; }
 .team-callout { display: flex; justify-content: space-between; align-items: center; gap: 28px; }
 .team-callout h2 { max-width: 650px; }
@@ -113,7 +112,6 @@ h1, h2, h3 { font-family: var(--font-display); }
   .process-step h3 { align-self: end; }
   .process-step p { margin-top: 5px; align-self: start; }
   .approach-grid { grid-template-columns: 1fr; gap: 26px; }
-  .projects-section { min-height: 240px; }
   .team-callout, .contact-inner { align-items: flex-start; flex-direction: column; }
   .contact-inner { padding: 28px 24px; }
   .faq-list summary { font-size: 15px; }
