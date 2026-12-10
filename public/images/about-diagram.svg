@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 320" fill="none">
+  <text x="30" y="62" fill="#A8B4C2" font-family="monospace" font-size="11" letter-spacing="2">UMA PARCERIA DIRETA</text>
+  <path d="M30 91h440" stroke="#2B3948"/>
+  <text x="30" y="142" fill="#F2F5F7" font-family="Arial,sans-serif" font-size="25" font-weight="600">Negócio</text>
+  <text x="470" y="142" text-anchor="end" fill="#F2F5F7" font-family="Arial,sans-serif" font-size="25" font-weight="600">Tecnologia</text>
+  <path d="M30 170h166l38 38 32-32 34 32 40-38h130" stroke="#426779" stroke-width="1.5"/>
+  <circle cx="234" cy="208" r="4" fill="#16D9FF"/>
+  <circle cx="266" cy="176" r="4" fill="#FF2BAF"/>
+  <path d="M30 246h440" stroke="url(#about-line)" stroke-width="2"/>
+  <text x="30" y="280" fill="#A8B4C2" font-family="monospace" font-size="11" letter-spacing="1.5">PENSAMENTO E ENGENHARIA, LADO A LADO</text>
+  <defs><linearGradient id="about-line" x1="30" y1="246" x2="470" y2="246" gradientUnits="userSpaceOnUse"><stop stop-color="#16D9FF"/><stop offset="1" stop-color="#FF2BAF"/></linearGradient></defs>
+</svg>

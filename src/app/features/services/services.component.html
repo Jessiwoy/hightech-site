@@ -1,0 +1,73 @@
+<main>
+  <section class="page-hero" aria-labelledby="services-title">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Serviços</p>
+        <h1 id="services-title">Tecnologia alinhada ao que o seu negócio precisa.</h1>
+        <p class="hero-lead">Criamos, modernizamos e conectamos sistemas com visão de negócio, arquitetura consistente e desenvolvimento próximo.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="/pt#contato">Fale com o estúdio <span aria-hidden="true">↗</span></a>
+          <a class="button button-secondary" href="#lista-servicos">Conheça os serviços</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <img src="/images/services-diagram.svg" alt="" width="520" height="320" fetchpriority="high" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section services-section" id="lista-servicos" aria-labelledby="service-list-title">
+    <div class="container">
+      <div class="section-heading">
+        <h2 id="service-list-title">Soluções para cada etapa do seu produto</h2>
+        <p>Você pode começar com uma ideia, um sistema existente ou uma decisão técnica que precisa ficar mais clara.</p>
+      </div>
+
+      <div class="service-list">
+        @for (service of services; track service.number) {
+          <details class="service-item">
+            <summary>
+              <span class="service-number">{{ service.number }}</span>
+              <span class="service-summary-copy">
+                <span class="service-title">{{ service.title }}</span>
+                <span class="service-description">{{ service.description }}</span>
+              </span>
+              <span class="service-toggle" aria-hidden="true">+</span>
+            </summary>
+            <div class="service-body">
+              <ul>
+                @for (item of service.includes; track item) {
+                  <li>{{ item }}</li>
+                }
+              </ul>
+              <a class="button button-secondary" href="/pt#contato">Falar sobre este serviço <span aria-hidden="true">↗</span></a>
+            </div>
+          </details>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alternate" aria-labelledby="process-title">
+    <div class="container">
+      <div class="section-heading">
+        <h2 id="process-title">Um processo próximo, do início à evolução</h2>
+        <p>O caminho é definido junto com você, com decisões claras em cada etapa.</p>
+      </div>
+      <div class="principles">
+        <article><span>01 / CONVERSA</span><h3>Entender o contexto</h3><p>Alinhamos objetivos, necessidades e o cenário atual.</p></article>
+        <article><span>02 / DIREÇÃO</span><h3>Planejar a solução</h3><p>Mapeamos opções, riscos, prioridades e próximos passos.</p></article>
+        <article><span>03 / EXECUÇÃO</span><h3>Construir e evoluir</h3><p>Desenvolvemos com comunicação contínua e responsabilidade técnica.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-band" aria-labelledby="services-contact-title">
+    <div class="container">
+      <div class="contact-card">
+        <h2 id="services-contact-title">Tem um desafio de tecnologia para resolver?</h2>
+        <a class="button button-primary" href="/pt#contato">Falar sobre meu projeto <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+</main>

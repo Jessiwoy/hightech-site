@@ -10,10 +10,10 @@
     </button>
 
     <nav id="primary-navigation" class="primary-navigation" [class.is-open]="menuOpen()" [attr.aria-label]="copy.primaryNavigation">
-      <a href="#servicos" (click)="closeMenu()">{{ copy.navServices }}</a>
-      <a href="#equipe" (click)="closeMenu()">{{ copy.navAbout }}</a>
-      <a href="#contato" (click)="closeMenu()">{{ copy.navContact }}</a>
-      <a href="#faq" (click)="closeMenu()">{{ copy.navFaq }}</a>
+      <a [href]="isEnglish() ? '/en#servicos' : '/pt/servicos'" (click)="closeMenu()">{{ copy.navServices }}</a>
+      <a [href]="isEnglish() ? '/en#equipe' : '/pt/sobre'" (click)="closeMenu()">{{ copy.navAbout }}</a>
+      <a [href]="isEnglish() ? '/en#contato' : '/pt#contato'" (click)="closeMenu()">{{ copy.navContact }}</a>
+      <a [href]="isEnglish() ? '/en#faq' : '/pt#faq'" (click)="closeMenu()">{{ copy.navFaq }}</a>
       <div class="language-switcher">
         <button class="language-trigger" type="button" aria-controls="language-menu" [attr.aria-expanded]="languageMenuOpen()" [attr.aria-label]="isEnglish() ? 'Choose language' : 'Escolher idioma'" (click)="toggleLanguageMenu()">
           <img class="language-flag" [src]="isEnglish() ? '/images/flags/us.svg' : '/images/flags/br.svg'" alt="" width="20" height="14" />
@@ -27,9 +27,9 @@
           </div>
         }
       </div>
-      <a class="nav-cta nav-cta-mobile" href="#contato" (click)="closeMenu()">{{ copy.navCta }} <span aria-hidden="true">↗</span></a>
+      <a class="nav-cta nav-cta-mobile" [href]="isEnglish() ? '/en#contato' : '/pt#contato'" (click)="closeMenu()">{{ copy.navCta }} <span aria-hidden="true">↗</span></a>
     </nav>
-    <a class="nav-cta nav-cta-desktop" href="#contato">{{ copy.navCta }} <span aria-hidden="true">↗</span></a>
+    <a class="nav-cta nav-cta-desktop" [href]="isEnglish() ? '/en#contato' : '/pt#contato'">{{ copy.navCta }} <span aria-hidden="true">↗</span></a>
   </div>
 </header>
 
@@ -45,11 +45,11 @@
     </div>
     <div class="footer-column">
       <h2>{{ copy.footerNavigation }}</h2>
-      <a href="#servicos">{{ copy.navServices }}</a><a href="#equipe">{{ copy.navAbout }}</a><a href="#contato">{{ copy.navContact }}</a>
+      <a [href]="isEnglish() ? '/en#servicos' : '/pt/servicos'">{{ copy.navServices }}</a><a [href]="isEnglish() ? '/en#equipe' : '/pt/sobre'">{{ copy.navAbout }}</a><a [href]="isEnglish() ? '/en#contato' : '/pt#contato'">{{ copy.navContact }}</a>
     </div>
     <div class="footer-column">
       <h2>{{ copy.navServices }}</h2>
-      <a href="#servicos">{{ copy.serviceOne }}</a><a href="#servicos">{{ copy.footerModernization }}</a><a href="#servicos">{{ copy.serviceTwo }}</a><a href="#servicos">{{ copy.footerConsulting }}</a>
+      <a [href]="isEnglish() ? '/en#servicos' : '/pt/servicos'">{{ copy.serviceOne }}</a><a [href]="isEnglish() ? '/en#servicos' : '/pt/servicos'">{{ copy.footerModernization }}</a><a [href]="isEnglish() ? '/en#servicos' : '/pt/servicos'">{{ copy.serviceTwo }}</a><a [href]="isEnglish() ? '/en#servicos' : '/pt/servicos'">{{ copy.footerConsulting }}</a>
     </div>
     <div class="footer-column footer-contact">
       <h2>{{ copy.navContact }}</h2>
