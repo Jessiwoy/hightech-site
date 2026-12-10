@@ -15,9 +15,9 @@
     </div>
   </section>
 
-  <section class="tech-strip" [attr.aria-label]="copy.techLabel">
+  <section class="tech-strip" [attr.aria-label]="copy.techLabel" (pointerenter)="setMarqueeSpeed(0.45)" (pointerleave)="setMarqueeSpeed(1)">
     <div class="tech-fade tech-fade-left" aria-hidden="true"></div><div class="tech-fade tech-fade-right" aria-hidden="true"></div>
-    <div class="tech-track">
+    <div #techTrack class="tech-track">
       @for (copy of [0, 1]; track copy) {
         <div class="tech-group" [attr.aria-hidden]="copy === 1 ? 'true' : null">
           @for (technology of technologies; track technology.name) {

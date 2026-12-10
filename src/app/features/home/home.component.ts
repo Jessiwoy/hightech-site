@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, OnDestroy, QueryList, ViewChildren, inject } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnDestroy, QueryList, ViewChild, ViewChildren, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { getSiteCopy } from '../../core/i18n/site-copy';
 
@@ -15,6 +15,7 @@ interface Technology {
 })
 export class HomeComponent implements AfterViewInit, OnDestroy {
   protected readonly copy = getSiteCopy(inject(Router).url.startsWith('/en'));
+  @ViewChild('techTrack') private techTrack?: ElementRef<HTMLElement>;
   @ViewChildren('processSection') private processSections!: QueryList<ElementRef<HTMLElement>>;
   protected readonly technologies: Technology[] = [
     { name: 'FastAPI', icon: 'fastapi' }, { name: 'React', icon: 'react' },
@@ -24,6 +25,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     { name: 'n8n', icon: 'n8n' }, { name: 'Python', icon: 'python' },
   ];
   private observer?: IntersectionObserver;
+  private marqueeRateFrame?: number;
 
   ngAfterViewInit(): void {
     const section = this.processSections.first?.nativeElement;
@@ -48,5 +50,34 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.observer?.disconnect();
+    if (this.marqueeRateFrame !== undefined) cancelAnimationFrame(this.marqueeRateFrame);
+  }
+
+  protected setMarqueeSpeed(targetRate: number): void {
+    const track = this.techTrack?.nativeElement;
+    if (!track || typeof window === 'undefined') return;
+
+    const animations = track.getAnimations();
+    if (animations.length === 0) return;
+    if (this.marqueeRateFrame !== undefined) cancelAnimationFrame(this.marqueeRateFrame);
+
+    const initialRates = animations.map((animation) => animation.playbackRate);
+    const startedAt = performance.now();
+    const transitionDuration = 450;
+    const updateRate = (now: number): void => {
+      const progress = Math.min((now - startedAt) / transitionDuration, 1);
+      const easedProgress = progress * progress * (3 - 2 * progress);
+      animations.forEach((animation, index) => {
+        animation.playbackRate = initialRates[index] + (targetRate - initialRates[index]) * easedProgress;
+      });
+
+      if (progress < 1) {
+        this.marqueeRateFrame = requestAnimationFrame(updateRate);
+      } else {
+        this.marqueeRateFrame = undefined;
+      }
+    };
+
+    this.marqueeRateFrame = requestAnimationFrame(updateRate);
   }
 }

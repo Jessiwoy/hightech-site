@@ -19,7 +19,6 @@ h1, h2, h3 { font-family: var(--font-display); }
 
 .tech-strip { position: relative; display: flex; align-items: center; overflow: hidden; background: #0b1118; }
 .tech-track { width: max-content; display: flex; animation: tech-marquee 40s linear infinite; }
-.tech-strip:hover .tech-track, .tech-strip:focus-within .tech-track { animation-duration: 90s; }
 .tech-group { display: flex; align-items: center; flex: none; gap: 34px; padding: 24px 0; }
 .tech-item { display: inline-flex; align-items: center; gap: 12px; color: #c8d1d9; font: 12px/1.4 var(--font-mono); white-space: nowrap; }
 .tech-item::after { content: '◆'; margin-left: 14px; color: var(--color-cyan); font-size: 7px; }
