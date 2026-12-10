@@ -1,0 +1,65 @@
+<header class="site-header" [class.is-scrolled]="hasScrolled()">
+  <div class="header-inner">
+    <a class="brand" [href]="isEnglish() ? '/en' : '/pt'" [attr.aria-label]="copy.homeLabel" (click)="closeMenu()">
+      <img src="/images/high-tech-logo.png" alt="HighTech" width="48" height="48" />
+    </a>
+
+    <button class="menu-toggle" type="button" [attr.aria-expanded]="menuOpen()" aria-controls="primary-navigation" (click)="menuOpen.update(value => !value)">
+      <span class="sr-only">{{ menuOpen() ? copy.menuClose : copy.menuOpen }}</span>
+      <span class="menu-icon" [class.is-open]="menuOpen()" aria-hidden="true"></span>
+    </button>
+
+    <nav id="primary-navigation" class="primary-navigation" [class.is-open]="menuOpen()" [attr.aria-label]="copy.primaryNavigation">
+      <a href="#servicos" (click)="closeMenu()">{{ copy.navServices }}</a>
+      <a href="#equipe" (click)="closeMenu()">{{ copy.navAbout }}</a>
+      <a href="#contato" (click)="closeMenu()">{{ copy.navContact }}</a>
+      <a href="#faq" (click)="closeMenu()">{{ copy.navFaq }}</a>
+      <div class="language-switcher">
+        <button class="language-trigger" type="button" aria-controls="language-menu" [attr.aria-expanded]="languageMenuOpen()" [attr.aria-label]="isEnglish() ? 'Choose language' : 'Escolher idioma'" (click)="toggleLanguageMenu()">
+          <img class="language-flag" [src]="isEnglish() ? '/images/flags/us.svg' : '/images/flags/br.svg'" alt="" width="20" height="14" />
+          <span>{{ isEnglish() ? 'EN' : 'PT' }}</span>
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4.5 4 4 4-4" /></svg>
+        </button>
+        @if (languageMenuOpen()) {
+          <div class="language-menu" id="language-menu" [attr.aria-label]="isEnglish() ? 'Language options' : 'Opções de idioma'">
+            <a href="/pt" lang="pt-BR" [attr.aria-current]="isEnglish() ? null : 'page'" (click)="closeLanguageMenu()"><img class="language-flag" src="/images/flags/br.svg" alt="" width="20" height="14" /><span>Português</span><span class="language-check" aria-hidden="true">{{ isEnglish() ? '' : '✓' }}</span></a>
+            <a href="/en" lang="en" [attr.aria-current]="isEnglish() ? 'page' : null" (click)="closeLanguageMenu()"><img class="language-flag" src="/images/flags/us.svg" alt="" width="20" height="14" /><span>English</span><span class="language-check" aria-hidden="true">{{ isEnglish() ? '✓' : '' }}</span></a>
+          </div>
+        }
+      </div>
+      <a class="nav-cta nav-cta-mobile" href="#contato" (click)="closeMenu()">{{ copy.navCta }} <span aria-hidden="true">↗</span></a>
+    </nav>
+    <a class="nav-cta nav-cta-desktop" href="#contato">{{ copy.navCta }} <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+
+<div class="page-content"><ng-content /></div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-column footer-about">
+      <a class="footer-brand" [href]="isEnglish() ? '/en' : '/pt'" [attr.aria-label]="copy.footerHome">
+        <img src="/images/high-tech-logo.png" alt="HighTech" width="58" height="58" />
+      </a>
+      <p>{{ copy.footerIntro }}</p>
+    </div>
+    <div class="footer-column">
+      <h2>{{ copy.footerNavigation }}</h2>
+      <a href="#servicos">{{ copy.navServices }}</a><a href="#equipe">{{ copy.navAbout }}</a><a href="#contato">{{ copy.navContact }}</a>
+    </div>
+    <div class="footer-column">
+      <h2>{{ copy.navServices }}</h2>
+      <a href="#servicos">{{ copy.serviceOne }}</a><a href="#servicos">{{ copy.footerModernization }}</a><a href="#servicos">{{ copy.serviceTwo }}</a><a href="#servicos">{{ copy.footerConsulting }}</a>
+    </div>
+    <div class="footer-column footer-contact">
+      <h2>{{ copy.navContact }}</h2>
+      <a href="mailto:highdevelopers@gmail.com">highdevelopers@gmail.com</a>
+      <a href="tel:+551100000000">+55 (11) 0000-0000</a>
+      <p>{{ copy.footerRemote }}</p>
+    </div>
+    <div class="footer-bottom">
+      <small>© {{ currentYear }} HighTech. {{ copy.footerRights }}</small>
+      <div class="footer-language"><a href="/pt" lang="pt-BR">{{ copy.footerPortuguese }}</a><span aria-hidden="true">/</span><a href="/en" lang="en">{{ copy.footerEnglish }}</a></div>
+    </div>
+  </div>
+</footer>
