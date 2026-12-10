@@ -11,6 +11,7 @@ import { getSiteCopy } from '../../core/i18n/site-copy';
 })
 export class SiteShellComponent {
   protected readonly menuOpen = signal(false);
+  protected readonly languageMenuOpen = signal(false);
   protected readonly hasScrolled = signal(false);
   protected readonly currentYear = new Date().getFullYear();
   protected readonly isEnglish = signal(false);
@@ -35,5 +36,27 @@ export class SiteShellComponent {
 
   protected closeMenu(): void {
     this.menuOpen.set(false);
+    this.languageMenuOpen.set(false);
+  }
+
+  protected toggleLanguageMenu(): void {
+    this.languageMenuOpen.update((open) => !open);
+  }
+
+  @HostListener('document:click', ['$event'])
+  protected closeLanguageMenuOnOutsideClick(event: MouseEvent): void {
+    const target = event.target;
+    if (target instanceof Element && !target.closest('.language-switcher')) {
+      this.languageMenuOpen.set(false);
+    }
+  }
+
+  @HostListener('document:keydown.escape')
+  protected closeLanguageMenuOnEscape(): void {
+    this.closeLanguageMenu();
+  }
+
+  protected closeLanguageMenu(): void {
+    this.languageMenuOpen.set(false);
   }
 }
