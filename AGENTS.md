@@ -5,6 +5,7 @@
 - Antes de implementar um pedido, consulte o cartão correspondente no Trello e confirme lista, prioridade, dependências e critérios de aceite.
 - O Trello define a próxima tarefa. Se um pedido aprovado estiver planejado para depois, registre ou atualize o cartão na posição correta do Backlog e não antecipe a implementação.
 - Não altere decisões de produto, conteúdo ou UX sem aprovação da Jessica ou registro aprovado no contexto do projeto.
+- Não implemente escolhas de composição, texto, ilustração, efeitos ou interação que Jessica não tenha aprovado explicitamente. Aprovar uma direção geral não aprova automaticamente seus detalhes. Se uma parte visual estiver indefinida, registre-a como pendente no cartão e pare antes de implementar ou publicar essa parte; apresente a composição concreta para aprovação.
 - Ao terminar uma unidade executável, atualize o cartão e registre evidência real; mantenha itens incompletos até cumprir os critérios.
 
 ## GitFlow obrigatório
