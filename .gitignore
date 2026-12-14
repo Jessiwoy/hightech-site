@@ -25,3 +25,9 @@ out-tsc/
 Thumbs.db
 desktop.ini
 
+
+# Temporary Angular scaffold
+.scaffold-temp/
+public/favicon.ico
+.vercel
+dev-server*.log

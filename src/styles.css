@@ -1,0 +1,46 @@
+/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0e141b;
+  --color-ink-soft: #151e29;
+  --color-surface: #192330;
+  --color-copy: #f2f5f7;
+  --color-muted: #a8b4c2;
+  --color-line: #2b3948;
+  --color-cyan: #16d9ff;
+  --color-cyan-soft: #8beaff;
+  --color-pink: #ff2baf;
+  --color-pink-soft: #ff9ad9;
+  --font-display: "Sora", sans-serif;
+  --font-body: "Manrope", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+:root {
+  color-scheme: dark;
+  font-family: var(--font-body);
+  background: var(--color-ink);
+  color: var(--color-copy);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, a { font: inherit; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--color-cyan-soft); outline-offset: 4px; }
+::selection { background: color-mix(in srgb, var(--color-cyan) 28%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,6 +1,6 @@
 # HighTech Site
 
-Repositório do site institucional da HighTech. A implementação seguirá o planejamento aprovado e será iniciada depois da configuração base do repositório.
+Site institucional da HighTech, implementado a partir do planejamento e das referências visuais aprovadas em `hightech-contexto-v2`.
 
 ## Stack planejada
 
@@ -33,7 +33,19 @@ Não usar scope entre parênteses.
 
 ## Configuração local
 
-Os comandos de instalação, execução, build e validação serão adicionados junto à aplicação Angular no próximo cartão de desenvolvimento. Não versionar credenciais, tokens ou arquivos de ambiente.
+Requisitos: Node.js 24 LTS e npm 11.
+
+```bash
+npm install
+npm start
+npm run build
+```
+
+O servidor de desenvolvimento abre em `http://localhost:4200`. A raiz redireciona para `/pt`; a rota `/en` carrega a versão inglesa. O build de produção gera os arquivos estáticos pré-renderizados em `dist/hightech-site/browser` e define o idioma semântico da página por rota.
+
+O formulário de contato real será implementado depois. A página inicial abre uma mensagem de e-mail para `highdevelopers@gmail.com`; o telefone `+55 (11) 0000-0000` é provisório.
+
+Não versionar credenciais, tokens ou arquivos de ambiente.
 
 ## Referências do projeto
 
