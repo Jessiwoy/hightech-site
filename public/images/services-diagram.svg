@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 320" fill="none">
+  <path d="M194 158h48V76h38M242 158h38M242 158v82h38" stroke="#466276" stroke-width="1.5"/>
+  <path d="M280 76h16m-16 82h16m-16 82h16" stroke="#466276" stroke-width="1.5"/>
+  <g fill="#16D9FF"><circle cx="242" cy="158" r="3"/><circle cx="280" cy="76" r="3"/><circle cx="280" cy="158" r="3"/><circle cx="280" cy="240" r="3"/></g>
+  <rect x="22" y="104" width="172" height="108" rx="12" fill="#151E29" stroke="#16D9FF" stroke-opacity=".72"/>
+  <rect x="42" y="124" width="34" height="34" rx="8" fill="#16D9FF" fill-opacity=".12" stroke="#16D9FF" stroke-opacity=".5"/>
+  <path d="m51 141 6-7 6 7-6 7z" stroke="#16D9FF" stroke-width="1.5"/>
+  <text x="88" y="139" fill="#A8B4C2" font-family="monospace" font-size="10" letter-spacing="1.2">PROJETO</text>
+  <text x="42" y="184" fill="#F2F5F7" font-family="Arial,sans-serif" font-size="16" font-weight="600">Software sob medida</text>
+  <g fill="#151E29" stroke="#2B3948"><rect x="296" y="48" width="204" height="56" rx="10"/><rect x="296" y="130" width="204" height="56" rx="10"/><rect x="296" y="212" width="204" height="56" rx="10"/></g>
+  <g fill="#F2F5F7" font-family="Arial,sans-serif" font-size="15" font-weight="600"><text x="346" y="81">Desenvolvimento</text><text x="346" y="163">Integrações</text><text x="346" y="245">Evolução</text></g>
+  <g stroke="#16D9FF"><path d="M316 68h16v16h-16zM321 76h6m-3-3v6"/><path d="M316 150h16v16h-16zM320 158l4-4 4 4-4 4z"/></g>
+  <g stroke="#FF2BAF"><path d="M316 232h16v16h-16zM320 240h8m-4-4v8"/></g>
+</svg>

@@ -14,7 +14,9 @@ interface Technology {
   styleUrl: './home.component.css',
 })
 export class HomeComponent implements AfterViewInit, OnDestroy {
-  protected readonly copy = getSiteCopy(inject(Router).url.startsWith('/en'));
+  private readonly isEnglishRoute = inject(Router).url.startsWith('/en');
+  protected readonly copy = getSiteCopy(this.isEnglishRoute);
+  protected readonly servicesHref = this.isEnglishRoute ? '/en#servicos' : '/pt/servicos';
   @ViewChild('techTrack') private techTrack?: ElementRef<HTMLElement>;
   @ViewChildren('processSection') private processSections!: QueryList<ElementRef<HTMLElement>>;
   protected readonly technologies: Technology[] = [
