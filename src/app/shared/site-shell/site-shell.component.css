@@ -67,3 +67,62 @@
 }
 
 @media (prefers-reduced-motion: reduce) { .site-header, .primary-navigation a, .menu-icon, .menu-icon::before, .menu-icon::after { transition: none; } }
+
+.mobile-menu { display: none; }
+
+@media (max-width: 760px) {
+  .header-inner { justify-content: flex-start; min-height: 64px; }
+  .primary-navigation, .primary-navigation.is-open { display: none; }
+  .mobile-menu {
+    position: fixed;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+  }
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-color: var(--color-cyan);
+    border-radius: 14px;
+    background: var(--color-ink);
+    box-shadow: 0 5px 20px rgb(0 0 0 / 30%);
+    cursor: pointer;
+  }
+  .menu-icon::before, .menu-icon::after { top: 0; }
+  .mobile-navigation {
+    display: flex;
+    flex-direction: column;
+    width: min(252px, calc(100vw - 32px));
+    max-height: calc(100dvh - 104px - env(safe-area-inset-bottom));
+    overflow-y: auto;
+    padding: 10px;
+    border: 1px solid var(--color-line);
+    border-radius: 16px;
+    background: var(--color-ink);
+    box-shadow: 0 12px 36px rgb(0 0 0 / 38%);
+  }
+  .mobile-navigation[hidden] { display: none; }
+  .mobile-navigation a, .mobile-close {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: var(--color-copy);
+    font: inherit;
+    text-decoration: none;
+  }
+  .mobile-navigation a:hover, .mobile-close:hover { background: rgb(22 217 255 / 8%); color: var(--color-cyan); }
+  .mobile-languages { display: flex; border-block: 1px solid var(--color-line); margin-block: 4px; }
+  .mobile-languages a[aria-current="page"] { color: var(--color-cyan); }
+  .mobile-close { border: 0; background: transparent; text-align: left; cursor: pointer; color: var(--color-muted); }
+  .mobile-menu :focus-visible { outline: 2px solid var(--color-cyan); outline-offset: 2px; }
+  .site-footer { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+}

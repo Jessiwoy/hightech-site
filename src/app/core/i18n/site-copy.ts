@@ -10,7 +10,7 @@ const portugueseCopy = {
   menuClose: 'Fechar menu',
   homeLabel: 'HighTech — página inicial',
   heroTitle: 'Sistemas que fazem sentido para o seu negócio.',
-  heroLead: 'Unimos visão de negócio, arquitetura e desenvolvimento para criar soluções digitais funcionais, sustentáveis e alinhadas ao futuro da sua empresa.',
+  heroLead: 'Criamos sistemas sob medida para simplificar processos e conectar informações na sua empresa.',
   heroCta: 'Falar sobre meu projeto',
   heroServices: 'Conhecer os serviços',
   techLabel: 'Tecnologias e ferramentas',

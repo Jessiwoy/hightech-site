@@ -3,7 +3,7 @@ export const englishTranslations: Record<string, string> = {
   'nav.cta': 'Talk about my project', 'nav.open': 'Open menu', 'nav.close': 'Close menu',
   'nav.home': 'HighTech — home page', 'nav.label': 'Primary navigation',
   'hero.title': 'Systems that make sense for your business.',
-  'hero.lead': 'We combine business insight, architecture, and development to create functional, sustainable digital solutions aligned with your company’s future.',
+  'hero.lead': 'We build custom systems to simplify processes and connect information across your business.',
   'hero.cta': 'Talk about my project', 'hero.services': 'Explore our services',
   'home.technologies': 'Technologies and tools', 'home.services': 'Our services',
   'service.one': 'Custom software development', 'service.two': 'Integrations and digital products',

@@ -43,6 +43,33 @@ export class SiteShellComponent {
     this.languageMenuOpen.set(false);
   }
 
+  protected toggleMobileMenu(): void {
+    if (this.menuOpen()) {
+      this.closeMobileMenu(true);
+      return;
+    }
+    this.menuOpen.set(true);
+    this.document.defaultView?.requestAnimationFrame(() => {
+      this.document.querySelector<HTMLElement>('#mobile-navigation a')?.focus();
+    });
+  }
+
+  protected closeMobileMenu(returnFocus = false): void {
+    this.menuOpen.set(false);
+    if (returnFocus) {
+      this.document.defaultView?.requestAnimationFrame(() => {
+        this.document.getElementById('mobile-menu-toggle')?.focus();
+      });
+    }
+  }
+
+  @HostListener('window:resize')
+  protected closeMobileMenuOnDesktop(): void {
+    if ((this.document.defaultView?.innerWidth ?? 0) > 760 && this.menuOpen()) {
+      this.closeMenu();
+    }
+  }
+
   protected toggleLanguageMenu(): void {
     this.languageMenuOpen.update((open) => !open);
   }
@@ -53,11 +80,15 @@ export class SiteShellComponent {
     if (target instanceof Element && !target.closest('.language-switcher')) {
       this.languageMenuOpen.set(false);
     }
+    if (this.menuOpen() && target instanceof Element && !target.closest('.mobile-menu')) {
+      this.closeMobileMenu(true);
+    }
   }
 
   @HostListener('document:keydown.escape')
   protected closeLanguageMenuOnEscape(): void {
     this.closeLanguageMenu();
+    if (this.menuOpen()) this.closeMobileMenu(true);
   }
 
   protected closeLanguageMenu(): void {

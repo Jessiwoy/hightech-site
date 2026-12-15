@@ -11,6 +11,7 @@ h1, h2, h3 { font-family: var(--font-display); }
 .button { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 0 22px; border-radius: 999px; text-decoration: none; font-size: 16px; font-weight: 800; transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease, filter 180ms ease; }
 .button:hover { transform: translateY(-2px); filter: brightness(1.07); }
 .button-primary { background: var(--color-cyan); color: #061219; border: 0; }
+.button-icon { width: 20px; height: 20px; flex: none; }
 .button-primary:hover { background: var(--color-cyan); border-color: transparent; }
 .button-secondary { border: 1px solid var(--color-line); color: var(--color-copy); background: transparent; }
 .button-secondary:hover { border-color: var(--color-cyan); color: var(--color-cyan); background: rgb(22 217 255 / 5%); }
