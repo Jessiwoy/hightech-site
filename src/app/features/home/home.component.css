@@ -18,14 +18,16 @@ h1, h2, h3 { font-family: var(--font-display); }
 .hero-art { position: relative; display: grid; place-items: center; min-width: 0; min-height: 310px; }
 .hero-art img { width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 22px 54px rgb(0 0 0 / 22%)); }
 
-.tech-strip { position: relative; display: flex; align-items: center; overflow: hidden; background: #0b1118; }
-.tech-track { width: max-content; display: flex; animation: tech-marquee 40s linear infinite; }
+.tech-strip { position: relative; display: block; overflow: hidden; background: #0b1118; }
+.tech-window { position: relative; overflow: hidden; }
+.tech-track { width: max-content; display: flex; animation: tech-marquee 100s linear infinite; }
 .tech-group { display: flex; align-items: center; flex: none; gap: 34px; padding: 24px 0; }
 .tech-item { display: inline-flex; align-items: center; gap: 12px; color: #c8d1d9; font: 12px/1.4 var(--font-mono); white-space: nowrap; }
 .tech-item::after { content: '◆'; margin-left: 14px; color: var(--color-cyan); font-size: 7px; }
 .tech-item img, .tech-item svg { display: block; width: 22px; height: 22px; flex: none; object-fit: contain; opacity: .82; }
 .tech-item img { filter: none; }
 .tech-item svg { color: var(--color-cyan); fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.tech-item svg.brand-icon { fill: currentColor; stroke: none; }
 .tech-fade { position: absolute; z-index: 1; top: 0; bottom: 0; width: 7vw; pointer-events: none; }
 .tech-fade-left { left: 0; background: linear-gradient(90deg, #0b1118, transparent); }
 .tech-fade-right { right: 0; background: linear-gradient(270deg, #0b1118, transparent); }
@@ -135,3 +137,7 @@ h1, h2, h3 { font-family: var(--font-display); }
   .button, .service-item, .service-illustration svg, .text-link, .faq-list summary span { transition: none; }
   .service-item:hover .service-illustration svg, .service-item:active .service-illustration svg { transform: none; }
 }
+
+.tech-heading { padding-top: 32px; }
+.tech-heading h2 { margin: 0; font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 500; letter-spacing: -.04em; }
+@media (prefers-reduced-motion: reduce) { .tech-track { width: auto; } .tech-group { flex-wrap: wrap; gap: 12px; } .tech-group[aria-hidden="true"], .tech-fade { display: none; } }

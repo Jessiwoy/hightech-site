@@ -15,7 +15,7 @@ const portugueseCopy = {
   heroServices: 'Conhecer os serviços',
   experienceTitle: 'A experiência por trás da HighTech',
   experienceLead: 'Marcas onde nossos profissionais já trabalharam.',
-  techLabel: 'Tecnologias e ferramentas',
+  techLabel: 'Tecnologias e Metodologias',
   servicesTitle: 'Nossos serviços',
   serviceOne: 'Desenvolvimento sob medida',
   serviceTwo: 'Integrações e produtos digitais',

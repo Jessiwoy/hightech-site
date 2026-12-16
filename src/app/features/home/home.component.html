@@ -64,20 +64,22 @@
     </div>
   </section>
 
-  <section class="tech-strip" [attr.aria-label]="copy.techLabel" (pointerenter)="setMarqueeSpeed(0.45)" (pointerleave)="setMarqueeSpeed(1)">
+  <section class="tech-strip" aria-labelledby="tech-title" (pointerenter)="setMarqueeSpeed(0.45)" (pointerleave)="setMarqueeSpeed(1)">
+    <div class="container tech-heading"><h2 id="tech-title">{{ copy.techLabel }}</h2></div>
+    <div class="tech-window">
     <div class="tech-fade tech-fade-left" aria-hidden="true"></div><div class="tech-fade tech-fade-right" aria-hidden="true"></div>
     <div #techTrack class="tech-track">
       @for (copy of [0, 1]; track copy) {
         <div class="tech-group" [attr.aria-hidden]="copy === 1 ? 'true' : null">
           @for (technology of technologies; track technology.name) {
             <span class="tech-item">
-              @if (technology.icon) { <img [src]="'https://cdn.simpleicons.org/' + technology.icon + '/a8b4c2'" alt="" loading="lazy" /> }
-              @else { <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 15.5 6 18a4 4 0 0 1-5.7-5.7l4-4A4 4 0 0 1 10 8m5.5.5L18 6a4 4 0 0 1 5.7 5.7l-4 4A4 4 0 0 1 14 16m-6-4 8 0" transform="translate(1 0)" /></svg> }
+              <svg viewBox="0 0 24 24" [class.brand-icon]="!!technologyBrandIcons[technology.name]" aria-hidden="true" focusable="false"><path [attr.d]="technologyBrandIcons[technology.name] ?? technologyIcons[technology.icon]" /></svg>
               <span>{{ technology.name }}</span>
             </span>
           }
         </div>
       }
+    </div>
     </div>
   </section>
 
