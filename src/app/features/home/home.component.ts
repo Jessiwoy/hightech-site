@@ -16,6 +16,21 @@ interface Technology {
 export class HomeComponent implements AfterViewInit, OnDestroy {
   private readonly isEnglishRoute = inject(Router).url.startsWith('/en');
   protected readonly copy = getSiteCopy(this.isEnglishRoute);
+  protected readonly homeServices = [
+    { icon: 'development', title: this.copy.homeServiceOne },
+    { icon: 'modernization', title: this.copy.homeServiceTwo },
+    { icon: 'integration', title: this.copy.homeServiceThree },
+    { icon: 'consulting', title: this.copy.homeServiceFour },
+    { icon: 'professionals', title: this.copy.homeServiceFive },
+  ];
+  protected readonly processSteps = [
+    { icon: 'conversation', title: this.copy.stepOne, text: this.copy.stepOneText },
+    { icon: 'understanding', title: this.copy.stepTwo, text: this.copy.stepTwoText },
+    { icon: 'diagnosis', title: this.copy.stepThree, text: this.copy.stepThreeText },
+    { icon: 'planning', title: this.copy.stepFour, text: this.copy.stepFourText },
+    { icon: 'development', title: this.copy.stepFive, text: this.copy.stepFiveText },
+    { icon: 'evolution', title: this.copy.stepSix, text: this.copy.stepSixText },
+  ];
   protected readonly servicesHref = this.isEnglishRoute ? '/en#servicos' : '/pt/servicos';
   @ViewChild('techTrack') private techTrack?: ElementRef<HTMLElement>;
   @ViewChildren('processSection') private processSections!: QueryList<ElementRef<HTMLElement>>;

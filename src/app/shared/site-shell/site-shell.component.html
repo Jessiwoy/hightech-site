@@ -4,11 +4,6 @@
       <img src="/images/high-tech-logo.png" alt="HighTech" width="48" height="48" />
     </a>
 
-    <button class="menu-toggle" type="button" [attr.aria-expanded]="menuOpen()" aria-controls="primary-navigation" (click)="menuOpen.update(value => !value)">
-      <span class="sr-only">{{ menuOpen() ? copy.menuClose : copy.menuOpen }}</span>
-      <span class="menu-icon" [class.is-open]="menuOpen()" aria-hidden="true"></span>
-    </button>
-
     <nav id="primary-navigation" class="primary-navigation" [class.is-open]="menuOpen()" [attr.aria-label]="copy.primaryNavigation">
       <a [href]="isEnglish() ? '/en#servicos' : '/pt/servicos'" (click)="closeMenu()">{{ copy.navServices }}</a>
       <a [href]="isEnglish() ? '/en#sobre' : '/pt/sobre'" (click)="closeMenu()">{{ copy.navAbout }}</a>
@@ -32,6 +27,24 @@
     <a class="nav-cta nav-cta-desktop" [href]="isEnglish() ? '/en#contato' : '/pt#contato'">{{ copy.navCta }} <span aria-hidden="true">↗</span></a>
   </div>
 </header>
+
+<div class="mobile-menu">
+  <nav id="mobile-navigation" class="mobile-navigation" [hidden]="!menuOpen()" [attr.aria-label]="copy.primaryNavigation">
+    <a [href]="isEnglish() ? '/en#servicos' : '/pt/servicos'" (click)="closeMenu()">{{ copy.navServices }}</a>
+    <a [href]="isEnglish() ? '/en#sobre' : '/pt/sobre'" (click)="closeMenu()">{{ copy.navAbout }}</a>
+    <a [href]="isEnglish() ? '/en#contato' : '/pt#contato'" (click)="closeMenu()">{{ copy.navContact }}</a>
+    <a [href]="isEnglish() ? '/en#faq' : '/pt#faq'" (click)="closeMenu()">{{ copy.navFaq }}</a>
+    <div class="mobile-languages" [attr.aria-label]="isEnglish() ? 'Language options' : 'Opções de idioma'">
+      <a href="/pt" lang="pt-BR" [attr.aria-current]="isEnglish() ? null : 'page'" (click)="closeMenu()">PT</a>
+      <a href="/en" lang="en" [attr.aria-current]="isEnglish() ? 'page' : null" (click)="closeMenu()">EN</a>
+    </div>
+    <button type="button" class="mobile-close" (click)="closeMobileMenu(true)">{{ copy.menuClose }}</button>
+  </nav>
+  <button id="mobile-menu-toggle" class="menu-toggle" type="button" [attr.aria-expanded]="menuOpen()" aria-controls="mobile-navigation" (click)="toggleMobileMenu()">
+    <span class="sr-only">{{ menuOpen() ? copy.menuClose : copy.menuOpen }}</span>
+    <span class="menu-icon" [class.is-open]="menuOpen()" aria-hidden="true"></span>
+  </button>
+</div>
 
 <div class="page-content"><ng-content /></div>
 

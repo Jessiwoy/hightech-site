@@ -5,7 +5,7 @@ import { ServicesComponent } from './features/services/services.component';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'pt' },
-  { path: 'pt', pathMatch: 'full', component: HomeComponent, title: 'HighTech | Sistemas que fazem sentido para o seu negócio' },
+  { path: 'pt', pathMatch: 'full', component: HomeComponent, title: 'Do planejamento ao código, conte com a HighTech.' },
   { path: 'pt/servicos', component: ServicesComponent, title: 'Serviços | HighTech' },
   { path: 'pt/sobre', component: AboutComponent, title: 'Sobre | HighTech' },
   { path: 'en', pathMatch: 'full', component: HomeComponent, title: 'HighTech | Systems that make sense for your business' },
