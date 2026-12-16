@@ -4,17 +4,8 @@
         <h2 id="experience-title">{{ copy.experienceTitle }}</h2>
         <p>{{ copy.experienceLead }}</p>
       </div>
-      <button type="button" class="experience-control" (click)="experiencePaused = !experiencePaused"
-        [attr.aria-label]="experiencePaused ? copy.experiencePlay : copy.experiencePause"
-        >
-        @if (experiencePaused) {
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg>
-        } @else {
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14"/></svg>
-        }
-      </button>
     </div>
-    <div class="experience-window" [class.is-paused]="experiencePaused">
+    <div class="experience-window">
       <div class="experience-track">
         @for (duplicate of [0, 1]; track duplicate) {
           <ul class="experience-group" [attr.aria-hidden]="duplicate === 1 ? 'true' : null">

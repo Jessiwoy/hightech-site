@@ -7,8 +7,6 @@ export const englishTranslations: Record<string, string> = {
   'hero.cta': 'Talk about my project', 'hero.services': 'Explore our services',
   'home.experienceTitle': 'The experience behind HighTech',
   'home.experienceLead': 'Brands our professionals have worked with.',
-  'home.experiencePlay': 'Resume scrolling',
-  'home.experiencePause': 'Pause scrolling',
   'home.technologies': 'Technologies and tools', 'home.services': 'Our services',
   'service.one': 'Custom software development', 'service.two': 'Integrations and digital products',
   'service.three': 'Modernization and consulting', 'service.link': 'Explore our services',

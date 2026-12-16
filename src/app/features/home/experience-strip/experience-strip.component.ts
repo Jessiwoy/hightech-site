@@ -10,7 +10,6 @@ import { getSiteCopy } from '../../../core/i18n/site-copy';
 })
 export class ExperienceStripComponent {
   protected readonly copy = getSiteCopy(inject(Router).url.startsWith('/en'));
-  protected experiencePaused = false;
   protected readonly experienceNames = [
     'Bradesco', 'Bradesco Seguros', 'Fox News', 'Globo', 'gov.br',
     'MJV', 'Nexxera', 'Stefanini', 'Vizzoo',
