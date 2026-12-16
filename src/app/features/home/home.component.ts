@@ -16,6 +16,13 @@ interface Technology {
 export class HomeComponent implements AfterViewInit, OnDestroy {
   private readonly isEnglishRoute = inject(Router).url.startsWith('/en');
   protected readonly copy = getSiteCopy(this.isEnglishRoute);
+  protected readonly homeServices = [
+    { icon: 'development', title: this.copy.homeServiceOne },
+    { icon: 'modernization', title: this.copy.homeServiceTwo },
+    { icon: 'integration', title: this.copy.homeServiceThree },
+    { icon: 'consulting', title: this.copy.homeServiceFour },
+    { icon: 'professionals', title: this.copy.homeServiceFive },
+  ];
   protected readonly processSteps = [
     { icon: 'conversation', title: this.copy.stepOne, text: this.copy.stepOneText },
     { icon: 'understanding', title: this.copy.stepTwo, text: this.copy.stepTwoText },
