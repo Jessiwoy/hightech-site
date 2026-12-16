@@ -24,7 +24,11 @@
       </div>
       <a class="nav-cta nav-cta-mobile" [href]="isEnglish() ? '/en#contato' : '/pt#contato'" (click)="closeMenu()">{{ copy.navCta }} <span aria-hidden="true">↗</span></a>
     </nav>
-    <a class="nav-cta nav-cta-desktop" [href]="isEnglish() ? '/en#contato' : '/pt#contato'">{{ copy.navCta }} <span aria-hidden="true">↗</span></a>
+    <a class="nav-cta nav-cta-desktop" [href]="isEnglish() ? '/en#contato' : '/pt#contato'" [attr.aria-label]="copy.navCta" [attr.title]="copy.navCta">
+      <span class="nav-cta-label">{{ copy.navCta }}</span>
+      <span class="nav-cta-arrow" aria-hidden="true">↗</span>
+      <svg class="nav-cta-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16v12H9l-5 4z"/></svg>
+    </a>
   </div>
 </header>
 
