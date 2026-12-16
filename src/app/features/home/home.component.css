@@ -45,7 +45,6 @@ h1, h2, h3 { font-family: var(--font-display); }
 .illustration-accent { stroke: #ff48aa; }
 .service-item:hover, .service-item:active { box-shadow: 0 0 20px rgb(22 217 255 / 15%), 0 0 12px rgb(255 48 160 / 10%); }
 .service-item:hover .service-illustration svg, .service-item:active .service-illustration svg { transform: translateY(-2px); filter: drop-shadow(0 0 5px rgb(22 217 255 / 60%)); }
-.service-item > span, .approach-grid article > span { font: 500 12px var(--font-mono); color: var(--color-cyan); }
 .service-item h3 { max-width: 300px; margin: 14px 0 0; font-size: 19px; font-weight: 500; line-height: 1.4; }
 .text-link { display: inline-flex; gap: 12px; margin-top: 30px; padding: 8px 0; color: var(--color-cyan); text-decoration: none; font-weight: 700; transition: gap 180ms ease; }
 .text-link:hover { gap: 18px; }
@@ -72,7 +71,7 @@ h1, h2, h3 { font-family: var(--font-display); }
 
 .approach-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
 .approach-grid article { border-top: 1px solid var(--color-line); padding-top: 20px; }
-.approach-grid h3 { margin: 24px 0 10px; font-size: 17px; font-weight: 600; }
+.approach-grid h3 { margin: 0 0 10px; font-size: 17px; font-weight: 600; }
 .approach-grid p { margin: 0; color: var(--color-muted); line-height: 1.7; font-size: 14px; }
 .studio-section { background: #111923; }
 .studio-callout { max-width: 900px; }

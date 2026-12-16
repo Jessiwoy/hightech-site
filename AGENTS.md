@@ -1,3 +1,6 @@
+## Aviso de sincronização para Jessica
+
+Ao iniciar uma sessão neste projeto, consulte primeiro o cartão [Jessica — Atualizar projeto local HighTech pela main](https://trello.com/c/gKxkrf0Q). Se a sincronização ainda estiver pendente, avise Jessica no chat e siga o passo a passo do cartão quando estiver trabalhando nesta cópia local. Verifique o estado do Git antes de qualquer troca de branch. Preserve alterações locais e não crie branches ou worktrees automaticamente. Após confirmar a sincronização, registre o resultado no cartão e marque Pedro Junior para validação. Se o cartão estiver indisponível, informe a limitação e confira a diferença entre a cópia local e origin/main.
 # HighTech site — execução e versionamento
 
 ## Ordem de trabalho

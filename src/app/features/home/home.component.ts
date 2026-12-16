@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, ElementRef, OnDestroy, QueryList, ViewChild, ViewChildren, inject } from '@angular/core';
 import { Router } from '@angular/router';
+import { ExperienceStripComponent } from './experience-strip/experience-strip.component';
 import { getSiteCopy } from '../../core/i18n/site-copy';
 
 interface Technology {
@@ -10,6 +11,7 @@ interface Technology {
 @Component({
   selector: 'app-home',
   standalone: true,
+  imports: [ExperienceStripComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',
 })
