@@ -7,7 +7,7 @@
     <nav id="primary-navigation" class="primary-navigation" [class.is-open]="menuOpen()" [attr.aria-label]="copy.primaryNavigation">
       <a [href]="isEnglish() ? '/en#servicos' : '/pt/servicos'" (click)="closeMenu()">{{ copy.navServices }}</a>
       <a [href]="isEnglish() ? '/en#sobre' : '/pt/sobre'" (click)="closeMenu()">{{ copy.navAbout }}</a>
-      <a [href]="isEnglish() ? '/en#contato' : '/pt#contato'" (click)="closeMenu()">{{ copy.navContact }}</a>
+      <a [href]="isEnglish() ? '/pt/contato' : '/pt/contato'" (click)="closeMenu()">{{ copy.navContact }}</a>
       <a [href]="isEnglish() ? '/en#faq' : '/pt#faq'" (click)="closeMenu()">{{ copy.navFaq }}</a>
       <div class="language-switcher">
         <button class="language-trigger" type="button" aria-controls="language-menu" [attr.aria-expanded]="languageMenuOpen()" [attr.aria-label]="isEnglish() ? 'Choose language' : 'Escolher idioma'" (click)="toggleLanguageMenu()">
@@ -22,9 +22,9 @@
           </div>
         }
       </div>
-      <a class="nav-cta nav-cta-mobile" [href]="isEnglish() ? '/en#contato' : '/pt#contato'" (click)="closeMenu()">{{ copy.navCta }} <span aria-hidden="true">↗</span></a>
+      <a class="nav-cta nav-cta-mobile" [href]="isEnglish() ? '/pt/contato' : '/pt/contato'" (click)="closeMenu()">{{ copy.navCta }} <span aria-hidden="true">↗</span></a>
     </nav>
-    <a class="nav-cta nav-cta-desktop" [href]="isEnglish() ? '/en#contato' : '/pt#contato'" [attr.aria-label]="copy.navCta" [attr.title]="copy.navCta">
+    <a class="nav-cta nav-cta-desktop" [href]="isEnglish() ? '/pt/contato' : '/pt/contato'" [attr.aria-label]="copy.navCta" [attr.title]="copy.navCta">
       <span class="nav-cta-label">{{ copy.navCta }}</span>
       <span class="nav-cta-arrow" aria-hidden="true">↗</span>
       <svg class="nav-cta-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16v12H9l-5 4z"/></svg>
@@ -36,7 +36,7 @@
   <nav id="mobile-navigation" class="mobile-navigation" [hidden]="!menuOpen()" [attr.aria-label]="copy.primaryNavigation">
     <a [href]="isEnglish() ? '/en#servicos' : '/pt/servicos'" (click)="closeMenu()">{{ copy.navServices }}</a>
     <a [href]="isEnglish() ? '/en#sobre' : '/pt/sobre'" (click)="closeMenu()">{{ copy.navAbout }}</a>
-    <a [href]="isEnglish() ? '/en#contato' : '/pt#contato'" (click)="closeMenu()">{{ copy.navContact }}</a>
+    <a [href]="isEnglish() ? '/pt/contato' : '/pt/contato'" (click)="closeMenu()">{{ copy.navContact }}</a>
     <a [href]="isEnglish() ? '/en#faq' : '/pt#faq'" (click)="closeMenu()">{{ copy.navFaq }}</a>
     <div class="mobile-languages" [attr.aria-label]="isEnglish() ? 'Language options' : 'Opções de idioma'">
       <a href="/pt" lang="pt-BR" [attr.aria-current]="isEnglish() ? null : 'page'" (click)="closeMenu()">PT</a>
@@ -62,7 +62,7 @@
     </div>
     <div class="footer-column">
       <h2>{{ copy.footerNavigation }}</h2>
-      <a [href]="isEnglish() ? '/en#servicos' : '/pt/servicos'">{{ copy.navServices }}</a><a [href]="isEnglish() ? '/en#sobre' : '/pt/sobre'">{{ copy.navAbout }}</a><a [href]="isEnglish() ? '/en#contato' : '/pt#contato'">{{ copy.navContact }}</a>
+      <a [href]="isEnglish() ? '/en#servicos' : '/pt/servicos'">{{ copy.navServices }}</a><a [href]="isEnglish() ? '/en#sobre' : '/pt/sobre'">{{ copy.navAbout }}</a><a [href]="isEnglish() ? '/pt/contato' : '/pt/contato'">{{ copy.navContact }}</a>
     </div>
     <div class="footer-column">
       <h2>{{ copy.navServices }}</h2>
