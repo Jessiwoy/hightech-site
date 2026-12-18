@@ -33,12 +33,12 @@
                 <li>{{ item }}</li>
               }
             </ul>
-            <a class="service-link" href="/pt/contato">{{ t("Vamos conversar") }} <span aria-hidden="true">↗</span></a>
+            <a class="service-link" [href]="contactHref">{{ t("Vamos conversar") }} <span aria-hidden="true">↗</span></a>
           </article>
         }
       </div>
       <p class="services-cta-note">{{ t("Não sabe por onde começar? A gente ajuda a encontrar o melhor caminho.") }}</p>
-      <a class="button button-primary services-cta" href="/pt/contato">{{ t("Conte sua ideia") }} <span aria-hidden="true">↗</span></a>
+      <a class="button button-primary services-cta" [href]="contactHref">{{ t("Conte sua ideia") }} <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 

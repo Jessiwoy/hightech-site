@@ -1,3 +1,5 @@
+import { inject } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { pageTranslator } from '../../core/i18n/page-language';
 import { Component } from '@angular/core';
 
@@ -16,6 +18,7 @@ interface ServiceOffer {
 })
 export class ServicesComponent {
   protected readonly t = pageTranslator();
+  protected readonly contactHref = inject(ActivatedRoute).snapshot.data['english'] ? '/en/contact' : '/pt/contato';
   protected readonly services: ServiceOffer[] = [
     {
       number: '01',
