@@ -5,7 +5,7 @@
         <h1 id="home-title">{{ copy.heroTitle }}</h1>
         <p class="hero-lead">{{ copy.heroLead }}</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="/pt/contato">
+          <a class="button button-primary" [href]="isEnglishRoute ? '/en/contact' : '/pt/contato'">
             {{ copy.heroCta }}
             <svg class="button-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
               <path d="M4 4h16v13H9l-5 4V4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
@@ -180,6 +180,6 @@
   </section>
 
   <section class="contact-band" id="contato" aria-labelledby="contact-title">
-    <div class="container"><div class="contact-inner"><h2 id="contact-title">{{ copy.contactTitle }}</h2><a class="button button-primary" href="mailto:highdevelopers@gmail.com">{{ copy.heroCta }} <span aria-hidden="true">→</span></a></div></div>
+    <div class="container"><div class="contact-inner"><h2 id="contact-title">{{ copy.contactTitle }}</h2><a class="button button-primary" [href]="isEnglishRoute ? '/en/contact' : '/pt/contato'">{{ copy.heroCta }} <span aria-hidden="true">→</span></a></div></div>
   </section>
 </main>

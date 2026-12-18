@@ -1,3 +1,4 @@
+import { pageTranslator } from '../../core/i18n/page-language';
 import { Component, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
@@ -9,6 +10,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
   styleUrl: './contact.component.css',
 })
 export class ContactComponent {
+  protected readonly t = pageTranslator();
   protected readonly mode = signal<'briefing' | 'conversa'>('briefing');
   protected readonly state = signal<'edit' | 'ready' | 'copied' | 'copy-error'>('edit');
   protected readonly summary = signal('');
@@ -64,12 +66,12 @@ export class ContactComponent {
     }
     const value = this.form.getRawValue();
     this.summary.set([
-      'Contato HighTech',
-      'Nome: ' + value.name.trim(), 'Empresa: ' + value.company.trim(),
-      'E-mail: ' + value.email.trim(),
+      this.t('Contato HighTech'),
+      this.t('Nome') + ': ' + value.name.trim(), this.t('Empresa') + ': ' + value.company.trim(),
+      this.t('E-mail') + ': ' + value.email.trim(),
       ...(value.phone.trim() ? ['WhatsApp: ' + value.phone.trim()] : []),
-      ...(this.mode() === 'briefing' ? ['Necessidade: ' + value.need] : []),
-      'Descrição: ' + value.message.trim(), 'Canal de retorno: ' + value.channel,
+      ...(this.mode() === 'briefing' ? [this.t('Necessidade') + ': ' + this.t(value.need)] : []),
+      this.t('Descrição') + ': ' + value.message.trim(), this.t('Canal de retorno') + ': ' + this.t(value.channel),
     ].join('\n'));
     this.state.set('ready');
   }
