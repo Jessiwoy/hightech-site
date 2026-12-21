@@ -55,12 +55,13 @@ h1, h2, h3 { font-family: var(--font-display); }
 .problem-icon { display: block; width: 26px; height: 26px; color: var(--color-cyan); }
 
 .process-grid { display: grid; max-width: 860px; margin: 0; padding: 0; list-style: none; }
-.process-step { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 24px; align-items: start; padding: 0 0 32px; opacity: 0; transform: translateY(16px); transition: opacity 600ms ease, transform 600ms ease; }
+.process-step { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 24px; align-items: start; padding: 0 0 32px; opacity: 1; transform: none; transition: opacity 600ms ease, transform 600ms ease; }
 .process-step:last-child { padding-bottom: 0; }
 .process-step:not(:last-child)::after { content: ''; position: absolute; left: 27px; top: 48px; bottom: 0; width: 1px; background: rgb(22 217 255 / 45%); }
 .process-icon { position: relative; z-index: 1; display: grid; place-items: center; width: 56px; height: 56px; color: var(--color-cyan); background: var(--color-ink); }
 .process-icon svg { width: 36px; height: 36px; }
 .process-copy { padding-top: 3px; }
+:where(.process-section.is-armed:not(.is-visible)) .process-step { opacity: 0; transform: translateY(16px); }
 .process-section.is-visible .process-step { opacity: 1; transform: translateY(0); }
 .process-section.is-visible .process-step:nth-child(1) { transition-delay: 220ms; }
 .process-section.is-visible .process-step:nth-child(2) { transition-delay: 380ms; }
@@ -141,3 +142,26 @@ h1, h2, h3 { font-family: var(--font-display); }
 .tech-heading { padding-top: 32px; }
 .tech-heading h2 { margin: 0; font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 500; letter-spacing: -.04em; }
 @media (prefers-reduced-motion: reduce) { .tech-track { width: auto; } .tech-group { flex-wrap: wrap; gap: 12px; } .tech-group[aria-hidden="true"], .tech-fade { display: none; } }
+
+/* Reflexo suave nos banners finais de contato. */
+.contact-inner { position: relative; isolation: isolate; overflow: clip; }
+.contact-inner::before {
+  content: '';
+  position: absolute;
+  inset: -45% auto -45% -25%;
+  width: 18%;
+  background: linear-gradient(90deg, transparent, rgb(190 246 255 / 16%), transparent);
+  transform: skewX(-18deg);
+  pointer-events: none;
+  animation: contact-sweep 7s ease-in-out infinite;
+}
+.contact-inner > * { position: relative; z-index: 1; }
+@keyframes contact-sweep {
+  0%, 8% { left: -25%; opacity: 0; }
+  12% { opacity: 1; }
+  29% { left: 115%; opacity: 1; }
+  30%, 100% { left: 115%; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-inner::before { animation: none; opacity: 0; }
+}

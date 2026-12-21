@@ -110,6 +110,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
       }
     }, { threshold: 0.18 });
     this.observer.observe(section);
+    section.classList.add('is-armed');
   }
 
   ngOnDestroy(): void {
