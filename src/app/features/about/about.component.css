@@ -36,3 +36,26 @@ h1, h2, h3 { font-family: var(--font-display); }
 @media (prefers-reduced-motion: reduce) {
   .button { transition: none; }
 }
+
+/* Reflexo suave nos banners finais de contato. */
+.contact-card { position: relative; isolation: isolate; overflow: clip; }
+.contact-card::before {
+  content: '';
+  position: absolute;
+  inset: -45% auto -45% -25%;
+  width: 18%;
+  background: linear-gradient(90deg, transparent, rgb(190 246 255 / 16%), transparent);
+  transform: skewX(-18deg);
+  pointer-events: none;
+  animation: contact-sweep 7s ease-in-out infinite;
+}
+.contact-card > * { position: relative; z-index: 1; }
+@keyframes contact-sweep {
+  0%, 8% { left: -25%; opacity: 0; }
+  12% { opacity: 1; }
+  29% { left: 115%; opacity: 1; }
+  30%, 100% { left: 115%; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-card::before { animation: none; opacity: 0; }
+}

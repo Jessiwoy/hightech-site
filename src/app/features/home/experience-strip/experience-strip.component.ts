@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { getSiteCopy } from '../../../core/i18n/site-copy';
 
 @Component({
@@ -9,7 +9,7 @@ import { getSiteCopy } from '../../../core/i18n/site-copy';
   styleUrl: './experience-strip.component.css',
 })
 export class ExperienceStripComponent {
-  protected readonly copy = getSiteCopy(inject(Router).url.startsWith('/en'));
+  protected readonly copy = getSiteCopy(inject(ActivatedRoute).snapshot.data['english'] === true);
   protected readonly experienceNames = [
     'Bradesco', 'Bradesco Seguros', 'Fox News', 'Globo', 'gov.br',
     'MJV', 'Nexxera', 'Stefanini', 'Vizzoo',

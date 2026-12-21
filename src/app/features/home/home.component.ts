@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, ElementRef, OnDestroy, QueryList, ViewChild, ViewChildren, inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { technologyBrandIcons } from './technology-brand-icons';
 import { ExperienceStripComponent } from './experience-strip/experience-strip.component';
 import { getSiteCopy } from '../../core/i18n/site-copy';
@@ -17,7 +17,7 @@ interface Technology {
   styleUrl: './home.component.css',
 })
 export class HomeComponent implements AfterViewInit, OnDestroy {
-  private readonly isEnglishRoute = inject(Router).url.startsWith('/en');
+  protected readonly isEnglishRoute = inject(ActivatedRoute).snapshot.data['english'] === true;
   protected readonly copy = getSiteCopy(this.isEnglishRoute);
   protected readonly homeServices = [
     { icon: 'development', title: this.copy.homeServiceOne },
@@ -34,7 +34,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     { icon: 'development', title: this.copy.stepFive, text: this.copy.stepFiveText },
     { icon: 'evolution', title: this.copy.stepSix, text: this.copy.stepSixText },
   ];
-  protected readonly servicesHref = this.isEnglishRoute ? '/en#servicos' : '/pt/servicos';
+  protected readonly servicesHref = this.isEnglishRoute ? '/en/services' : '/pt/servicos';
   @ViewChild('techTrack') private techTrack?: ElementRef<HTMLElement>;
   @ViewChildren('processSection') private processSections!: QueryList<ElementRef<HTMLElement>>;
   protected readonly technologyBrandIcons = technologyBrandIcons;
@@ -110,6 +110,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
       }
     }, { threshold: 0.18 });
     this.observer.observe(section);
+    section.classList.add('is-armed');
   }
 
   ngOnDestroy(): void {

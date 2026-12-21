@@ -1,3 +1,4 @@
+import { equivalentPage } from '../../core/i18n/page-language';
 import { DOCUMENT } from '@angular/common';
 import { afterNextRender, Component, HostListener, inject, signal } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
@@ -20,7 +21,7 @@ export class SiteShellComponent {
   protected copy: ReturnType<typeof getSiteCopy> = getSiteCopy(false);
   private readonly document = inject(DOCUMENT);
 
-  constructor(router: Router) {
+  constructor(private readonly router: Router) {
     afterNextRender(() => {
       const navigator = this.document.defaultView?.navigator;
       if (!navigator) return;
@@ -35,6 +36,10 @@ export class SiteShellComponent {
     router.events.subscribe((event) => {
       if (event instanceof NavigationEnd) this.updateLanguage(event.urlAfterRedirects);
     });
+  }
+
+  protected languageHref(english: boolean): string {
+    return equivalentPage(this.router.url, english);
   }
 
   private updateLanguage(url: string): void {

@@ -2,90 +2,90 @@
   <section class="contact-hero">
     <div class="contact-container">
 
-      <h1>Vamos entender o que você precisa construir.</h1>
-      <p class="contact-lead">Você não precisa chegar com a solução pronta. Conte o que está acontecendo e a gente encontra o próximo passo junto.</p>
+      <h1>{{ t("Vamos entender o que você precisa construir.") }}</h1>
+      <p class="contact-lead">{{ t("Você não precisa chegar com a solução pronta. Conte o que está acontecendo e a gente encontra o próximo passo junto.") }}</p>
     </div>
   </section>
-  <section class="contact-container contact-grid" aria-label="Fluxo de contato">
+  <section class="contact-container contact-grid" [attr.aria-label]='t("Fluxo de contato")'>
     <div>
-      <h2>Por onde prefere começar?</h2>
-      <p>Escolha o caminho que combina com o momento do seu projeto. Você pode mudar ou completar as informações depois.</p>
+      <h2>{{ t("Por onde prefere começar?") }}</h2>
+      <p>{{ t("Escolha o caminho que combina com o momento do seu projeto. Você pode mudar ou completar as informações depois.") }}</p>
       <div class="contact-choices">
         <button type="button" [attr.aria-pressed]="mode() === 'briefing'" (click)="selectMode('briefing')">
-          <strong>Já sei o que preciso</strong><span>Compartilhe detalhes para montarmos um primeiro entendimento.</span>
+          <strong>{{ t("Já sei o que preciso") }}</strong><span>{{ t("Compartilhe detalhes para montarmos um primeiro entendimento.") }}</span>
         </button>
         <button type="button" [attr.aria-pressed]="mode() === 'conversa'" (click)="selectMode('conversa')">
-          <strong>Ainda estou entendendo</strong><span>Conte o problema com suas palavras. A conversa começa daí.</span>
+          <strong>{{ t("Ainda estou entendendo") }}</strong><span>{{ t("Conte o problema com suas palavras. A conversa começa daí.") }}</span>
         </button>
       </div>
     </div>
     @if (state() === 'edit') {
       <form class="contact-form" [formGroup]="form" (ngSubmit)="prepare()" novalidate>
-        <h2>{{ mode() === 'briefing' ? 'Vamos começar pelo seu projeto' : 'Conte o que está acontecendo' }}</h2>
-        <p>{{ mode() === 'briefing' ? 'Preencha o que já souber. Os campos com * são necessários para conseguirmos retornar.' : 'Não precisa ter um briefing pronto. Explique o problema com suas palavras.' }}</p>
+        <h2>{{ mode() === 'briefing' ? t("Vamos começar pelo seu projeto") : t("Conte o que está acontecendo") }}</h2>
+        <p>{{ mode() === 'briefing' ? t("Preencha o que já souber. Os campos com * são necessários para conseguirmos retornar.") : t("Não precisa ter um briefing pronto. Explique o problema com suas palavras.") }}</p>
         <div class="fields">
           <div class="field">
-            <label for="contact-name">Seu nome *</label>
-            <input id="contact-name" formControlName="name" autocomplete="name" placeholder="Como podemos chamar você?" required [attr.aria-invalid]="invalid('name')" [attr.aria-describedby]="invalid('name') ? 'name-error' : null">
-            @if (invalid('name')) { <span id="name-error" class="error">Informe seu nome.</span> }
+            <label for="contact-name">{{ t("Seu nome *") }}</label>
+            <input id="contact-name" formControlName="name" autocomplete="name" [placeholder]='t("Como podemos chamar você?")' required [attr.aria-invalid]="invalid('name')" [attr.aria-describedby]="invalid('name') ? 'name-error' : null">
+            @if (invalid('name')) { <span id="name-error" class="error">{{ t("Informe seu nome.") }}</span> }
           </div>
           <div class="field">
-            <label for="contact-company">Empresa *</label>
-            <input id="contact-company" formControlName="company" autocomplete="organization" placeholder="Nome da empresa" required [attr.aria-invalid]="invalid('company')" [attr.aria-describedby]="invalid('company') ? 'company-error' : null">
-            @if (invalid('company')) { <span id="company-error" class="error">Informe a empresa.</span> }
+            <label for="contact-company">{{ t("Empresa *") }}</label>
+            <input id="contact-company" formControlName="company" autocomplete="organization" [placeholder]='t("Nome da empresa")' required [attr.aria-invalid]="invalid('company')" [attr.aria-describedby]="invalid('company') ? 'company-error' : null">
+            @if (invalid('company')) { <span id="company-error" class="error">{{ t("Informe a empresa.") }}</span> }
           </div>
           <div class="field">
-            <label for="contact-email">E-mail *</label>
-            <input id="contact-email" formControlName="email" type="email" autocomplete="email" placeholder="voce@empresa.com" required [attr.aria-invalid]="invalid('email')" [attr.aria-describedby]="invalid('email') ? 'email-error' : null">
-            @if (invalid('email')) { <span id="email-error" class="error">Informe um e-mail válido.</span> }
+            <label for="contact-email">{{ t("E-mail *") }}</label>
+            <input id="contact-email" formControlName="email" type="email" autocomplete="email" [placeholder]='t("voce@empresa.com")' required [attr.aria-invalid]="invalid('email')" [attr.aria-describedby]="invalid('email') ? 'email-error' : null">
+            @if (invalid('email')) { <span id="email-error" class="error">{{ t("Informe um e-mail válido.") }}</span> }
           </div>
           <div class="field">
-            <label for="contact-phone">WhatsApp {{ form.controls.channel.value === 'WhatsApp' ? '*' : '(opcional)' }}</label>
+            <label for="contact-phone">WhatsApp {{ form.controls.channel.value === 'WhatsApp' ? '*' : t("(opcional)") }}</label>
             <input id="contact-phone" formControlName="phone" type="tel" autocomplete="tel" placeholder="(00) 00000-0000" [attr.aria-required]="form.controls.channel.value === 'WhatsApp'" [attr.aria-invalid]="invalid('phone')" [attr.aria-describedby]="invalid('phone') ? 'phone-error' : null">
-            @if (invalid('phone')) { <span id="phone-error" class="error">Informe seu WhatsApp para retorno.</span> }
+            @if (invalid('phone')) { <span id="phone-error" class="error">{{ t("Informe seu WhatsApp para retorno.") }}</span> }
           </div>
           @if (mode() === 'briefing') {
             <fieldset class="field full" [attr.aria-describedby]="invalid('need') ? 'need-error' : null">
-              <legend>O que você precisa resolver? *</legend>
+              <legend>{{ t("O que você precisa resolver? *") }}</legend>
               <div class="pills">
                 @for (need of needs; track need; let i = $index) {
-                  <label class="pill"><input type="radio" formControlName="need" [value]="need"><span>{{ need }}</span></label>
+                  <label class="pill"><input type="radio" formControlName="need" [value]="need"><span>{{ t(need) }}</span></label>
                 }
               </div>
-              @if (invalid('need')) { <span id="need-error" class="error">Escolha uma opção.</span> }
+              @if (invalid('need')) { <span id="need-error" class="error">{{ t("Escolha uma opção.") }}</span> }
             </fieldset>
           }
           <div class="field full">
-            <label for="contact-message">Conte um pouco sobre o projeto *</label>
-            <textarea id="contact-message" formControlName="message" rows="5" placeholder="O que está acontecendo hoje e o que gostaria de melhorar?" required [attr.aria-invalid]="invalid('message')" [attr.aria-describedby]="invalid('message') ? 'message-error' : null"></textarea>
-            @if (invalid('message')) { <span id="message-error" class="error">Descreva o que você precisa.</span> }
+            <label for="contact-message">{{ t("Conte um pouco sobre o projeto *") }}</label>
+            <textarea id="contact-message" formControlName="message" rows="5" [placeholder]='t("O que está acontecendo hoje e o que gostaria de melhorar?")' required [attr.aria-invalid]="invalid('message')" [attr.aria-describedby]="invalid('message') ? 'message-error' : null"></textarea>
+            @if (invalid('message')) { <span id="message-error" class="error">{{ t("Descreva o que você precisa.") }}</span> }
           </div>
           <fieldset class="field full">
-            <legend>Como prefere ser contatado? *</legend>
+            <legend>{{ t("Como prefere ser contatado? *") }}</legend>
             <div class="pills">
               @for (channel of channels; track channel) {
-                <label class="pill"><input type="radio" formControlName="channel" [value]="channel"><span>{{ channel }}</span></label>
+                <label class="pill"><input type="radio" formControlName="channel" [value]="channel"><span>{{ t(channel) }}</span></label>
               }
             </div>
           </fieldset>
           <div class="field full">
-            <button class="contact-action" type="submit">Preparar mensagem <span aria-hidden="true">→</span></button>
-            <small>Seus dados serão usados para entender a solicitação e retornar o contato.</small>
+            <button class="contact-action" type="submit">{{ t("Preparar mensagem") }} <span aria-hidden="true">→</span></button>
+            <small>{{ t("Seus dados serão usados para entender a solicitação e retornar o contato.") }}</small>
           </div>
         </div>
       </form>
     } @else {
-      <section class="contact-form" aria-label="Resumo da mensagem">
-        <h2>Mensagem preparada</h2>
-        <p>Revise o resumo e copie para compartilhar pelo canal escolhido. Nenhuma mensagem foi enviada.</p>
+      <section class="contact-form" [attr.aria-label]='t("Resumo da mensagem")'>
+        <h2>{{ t("Mensagem preparada") }}</h2>
+        <p>{{ t("Revise o resumo e copie para compartilhar pelo canal escolhido. Nenhuma mensagem foi enviada.") }}</p>
         <pre class="summary">{{ summary() }}</pre>
         <div class="pills">
-          <button class="contact-action" type="button" (click)="copySummary()">Copiar resumo</button>
-          <button class="secondary-action" type="button" (click)="edit()">Editar respostas</button>
+          <button class="contact-action" type="button" (click)="copySummary()">{{ t("Copiar resumo") }}</button>
+          <button class="secondary-action" type="button" (click)="edit()">{{ t("Editar respostas") }}</button>
         </div>
         <p role="status" aria-live="polite">
-          @if (state() === 'copied') { Resumo copiado. }
-          @if (state() === 'copy-error') { Não foi possível copiar. Selecione o texto do resumo e copie manualmente. }
+          @if (state() === 'copied') { {{ t("Resumo copiado.") }} }
+          @if (state() === 'copy-error') { {{ t("Não foi possível copiar. Selecione o texto do resumo e copie manualmente.") }} }
         </p>
       </section>
     }

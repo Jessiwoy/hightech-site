@@ -1,31 +1,30 @@
 <main>
   <section class="page-hero" aria-labelledby="services-title">
     <div class="container hero-copy">
-      <p class="eyebrow">Serviços</p>
-      <h1 id="services-title">Tecnologia alinhada ao que o seu negócio precisa.</h1>
-      <p class="hero-lead">Criamos, modernizamos e conectamos sistemas com visão de negócio, arquitetura consistente e desenvolvimento próximo.</p>
+      <p class="eyebrow">{{ t("Serviços") }}</p>
+      <h1 id="services-title">{{ t("Tecnologia alinhada ao que o seu negócio precisa.") }}</h1>
+      <p class="hero-lead">{{ t("Criamos, modernizamos e conectamos sistemas com visão de negócio, arquitetura consistente e desenvolvimento próximo.") }}</p>
     </div>
   </section>
 
   <section class="section services-section" id="lista-servicos" aria-labelledby="service-list-title">
     <div class="container">
       <div class="section-heading">
-        <h2 id="service-list-title">Soluções para cada etapa do seu produto</h2>
-        <p>Você pode começar com uma ideia, um sistema existente ou uma decisão técnica que precisa ficar mais clara.</p>
+        <h2 id="service-list-title">{{ t("Soluções para cada etapa do seu produto") }}</h2>
+        <p>{{ t("Você pode começar com uma ideia, um sistema existente ou uma decisão técnica que precisa ficar mais clara.") }}</p>
       </div>
 
       <div class="service-grid">
         @for (service of services; track service.number) {
           <article class="service-card" [attr.data-index]="service.number">
-            <div class="card-topline"><span class="service-number">{{ service.number }}</span><span class="service-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none">
+            <div class="card-topline"><span class="service-number">{{ service.number }}</span><span class="service-icon" aria-hidden="true"><svg viewBox="0 0 64 48" fill="none">
               @switch (service.number) {
-                @case ('01') { <path d="m17 16-8 8 8 8m14-16 8 8-8 8m-5-15-4 14"/> }
-                @case ('02') { <path d="M37 19a14 14 0 0 0-24-5l-4 4m0-8v8h8M11 29a14 14 0 0 0 24 5l4-4m0 8v-8h-8"/> }
-                @case ('03') { <circle cx="12" cy="24" r="5"/><circle cx="36" cy="13" r="5"/><circle cx="36" cy="35" r="5"/><path d="m17 22 14-7M17 26l14 7"/> }
-                @case ('04') { <path d="M24 6 42 24 24 42 6 24 24 6Z"/><circle cx="24" cy="24" r="7"/><path d="M24 17v-6m7 13h6m-13 7v6m-7-13h-6"/> }
-                @default { <path d="M30 8a10 10 0 0 0-12 13L8 31l9 9 10-10a10 10 0 0 0 13-12l-7 7-7-7 7-10Z"/><circle cx="16" cy="32" r="2"/> }
-              }
-            </svg></span></div>
+                @case ('01') { <path d="M8 16 32 5l24 11-24 11zM8 23l24 11 24-11M8 30l24 11 24-11"/><path class="illustration-accent" d="m25 15-5 3 5 3m14-6 5 3-5 3"/> }
+                @case ('02') { <path d="m20 19 12-6 12 6v12l-12 6-12-6zM20 19l12 6 12-6M32 25v12"/><path class="illustration-accent" d="M11 24A21 21 0 0 1 43 7l5 4m0-7v7h-7M53 24a21 21 0 0 1-32 17l-5-4m0 7v-7h7"/> }
+                @case ('03') { <rect x="5" y="17" width="14" height="14" rx="3"/><rect x="45" y="4" width="14" height="14" rx="3"/><rect x="45" y="30" width="14" height="14" rx="3"/><path d="M19 24h13V11h13M32 24v13h13"/><circle class="illustration-accent" cx="32" cy="24" r="3"/> }
+                @case ('04') { <circle cx="31" cy="24" r="19"/><path d="m31 9 2 4m-2 26-2-4M16 24l4-2m26 2-4 2"/><path class="illustration-accent" d="m23 32 6-13 13-5-6 13z"/> }
+                @default { <path d="M40 6a13 13 0 0 0-17 17L9 37l8 8 14-14a13 13 0 0 0 17-17l-9 9-9-9z"/><circle class="illustration-accent" cx="16" cy="37" r="2"/> }
+              }</svg></span></div>
             <h3 class="service-title">{{ service.title }}</h3>
             <p class="service-description">{{ service.description }}</p>
             <ul>
@@ -33,25 +32,25 @@
                 <li>{{ item }}</li>
               }
             </ul>
-            <a class="service-link" href="/pt/contato">Vamos conversar <span aria-hidden="true">↗</span></a>
+            <a class="service-link" [href]="contactHref">{{ t("Vamos conversar") }} <span aria-hidden="true">↗</span></a>
           </article>
         }
       </div>
-      <p class="services-cta-note">Não sabe por onde começar? A gente ajuda a encontrar o melhor caminho.</p>
-      <a class="button button-primary services-cta" href="/pt/contato">Conte sua ideia <span aria-hidden="true">↗</span></a>
+      <p class="services-cta-note">{{ t("Não sabe por onde começar? A gente ajuda a encontrar o melhor caminho.") }}</p>
+      <a class="button button-primary services-cta" [href]="contactHref">{{ t("Conte sua ideia") }} <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 
   <section class="section section-alternate" aria-labelledby="process-title">
     <div class="container">
       <div class="section-heading">
-        <h2 id="process-title">Um processo próximo, do início à evolução</h2>
-        <p>O caminho é definido junto com você, com decisões claras em cada etapa.</p>
+        <h2 id="process-title">{{ t("Um processo próximo, do início à evolução") }}</h2>
+        <p>{{ t("O caminho é definido junto com você, com decisões claras em cada etapa.") }}</p>
       </div>
       <div class="principles">
-        <article><span>01 / CONVERSA</span><h3>Entender o contexto</h3><p>Alinhamos objetivos, necessidades e o cenário atual.</p></article>
-        <article><span>02 / DIREÇÃO</span><h3>Planejar a solução</h3><p>Mapeamos opções, riscos, prioridades e próximos passos.</p></article>
-        <article><span>03 / EXECUÇÃO</span><h3>Construir e evoluir</h3><p>Desenvolvemos com comunicação contínua e responsabilidade técnica.</p></article>
+        <article><span>{{ t("01 / CONVERSA") }}</span><h3>{{ t("Entender o contexto") }}</h3><p>{{ t("Alinhamos objetivos, necessidades e o cenário atual.") }}</p></article>
+        <article><span>{{ t("02 / DIREÇÃO") }}</span><h3>{{ t("Planejar a solução") }}</h3><p>{{ t("Mapeamos opções, riscos, prioridades e próximos passos.") }}</p></article>
+        <article><span>{{ t("03 / EXECUÇÃO") }}</span><h3>{{ t("Construir e evoluir") }}</h3><p>{{ t("Desenvolvemos com comunicação contínua e responsabilidade técnica.") }}</p></article>
       </div>
     </div>
   </section>

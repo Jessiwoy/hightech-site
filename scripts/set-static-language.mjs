@@ -1,12 +1,13 @@
 import { readFile, writeFile } from 'node:fs/promises';
 
-const pageLocales = [
-  ['dist/hightech-site/browser/pt/index.html', 'pt-BR'],
-  ['dist/hightech-site/browser/en/index.html', 'en'],
+const pages = [
+  ['', 'pt-BR'], ['pt', 'pt-BR'], ['pt/servicos', 'pt-BR'],
+  ['pt/sobre', 'pt-BR'], ['pt/contato', 'pt-BR'],
+  ['en', 'en'], ['en/services', 'en'], ['en/about', 'en'], ['en/contact', 'en'],
 ];
 
-for (const [filePath, language] of pageLocales) {
-  const html = await readFile(filePath, 'utf8');
-  const localizedHtml = html.replace(/<html\s+lang="[^"]*"/, `<html lang="${language}"`);
-  await writeFile(filePath, localizedHtml);
+for (const [route, language] of pages) {
+  const file = 'dist/hightech-site/browser/' + (route ? route + '/' : '') + 'index.html';
+  const html = await readFile(file, 'utf8');
+  await writeFile(file, html.replace(/<html\s+lang="[^"]*"/, '<html lang="' + language + '"'));
 }
