@@ -17,7 +17,7 @@ export class ContactComponent {
   protected readonly needs = [
     'Criar um sistema ou produto', 'Modernizar um sistema existente',
     'Integrar sistemas ou processos', 'Melhorar ou corrigir uma solução',
-    'Receber consultoria técnica', 'Ainda não sei',
+    'Receber consultoria técnica',
   ];
   protected readonly channels = ['WhatsApp', 'E-mail'];
   protected readonly submitted = signal(false);
